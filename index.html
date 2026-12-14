@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCart - 20 Electronic Gadgets Discount Engine</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container">
+        <h1>TechCart <span>Discount Engine</span></h1>
+        <p>20 Electronic Gadgets • Rule-Based Pricing &amp; Promo System</p>
+      </div>
+    </header>
+
+    <main class="container grid-layout">
+      <!-- Product Catalog Section -->
+      <section class="products-section">
+        <div class="catalog-header">
+          <h2>Electronic Gadgets Catalog</h2>
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="filter-btn active" onclick="setFilter('ALL', this)">
+              All
+            </button>
+            <button class="filter-btn" onclick="setFilter('AUDIO', this)">
+              Audio
+            </button>
+            <button class="filter-btn" onclick="setFilter('COMPUTING', this)">
+              Computing
+            </button>
+            <button class="filter-btn" onclick="setFilter('WEARABLES', this)">
+              Wearables
+            </button>
+            <button class="filter-btn" onclick="setFilter('ACCESSORIES', this)">
+              Accessories
+            </button>
+          </div>
+        </div>
+
+        <div id="product-list" class="product-grid"></div>
+      </section>
+
+      <!-- Cart & Discount Engine Section -->
+      <aside class="cart-section">
+        <h2>Cart &amp; Discount Breakdown</h2>
+
+        <div id="cart-items" class="cart-items">
+          <p class="empty-msg">
+            Your cart is empty. Add gadgets to test discounts.
+          </p>
+        </div>
+
+        <!-- Active Auto-Discounts Info -->
+        <div class="rules-box">
+          <h4>Active Auto-Rules:</h4>
+          <ul>
+            <li>Buy 3+ total items: <strong>10% Bulk Discount</strong></li>
+            <li>Subtotal above ₹5,000: <strong>Flat ₹500 Off</strong></li>
+          </ul>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="promo-box">
+          <input
+            type="text"
+            id="promo-input"
+            placeholder="Enter coupon (e.g. TECH15)"
+          />
+          <button id="apply-promo-btn">Apply</button>
+        </div>
+        <p id="promo-message" class="promo-msg"></p>
+
+        <!-- Available Coupons Hint -->
+        <div class="coupon-hints">
+          <span>Try codes:</span>
+          <button class="chip" onclick="fillCode('TECH15')">
+            TECH15 (15% Off)
+          </button>
+          <button class="chip" onclick="fillCode('MEGA20')">
+            MEGA20 (20% above ₹4000)
+          </button>
+          <button class="chip" onclick="fillCode('AUDIO10')">
+            AUDIO10 (10% on Audio)
+          </button>
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="bill-summary">
+          <div class="bill-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="bill-row discount-row">
+            <span>Bulk Discount (10%):</span>
+            <span id="bulk-discount">-₹0</span>
+          </div>
+          <div class="bill-row discount-row">
+            <span>Cart Value Offer:</span>
+            <span id="threshold-discount">-₹0</span>
+          </div>
+          <div class="bill-row discount-row">
+            <span>Coupon Discount:</span>
+            <span id="coupon-discount">-₹0</span>
+          </div>
+          <hr />
+          <div class="bill-row total-row">
+            <span>Final Payable:</span>
+            <span id="final-total">₹0</span>
+          </div>
+          <div id="total-saved" class="saved-badge" style="display: none">
+            You saved ₹0 on this order!
+          </div>
+        </div>
+
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          Proceed to Checkout
+        </button>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
